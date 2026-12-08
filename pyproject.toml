@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vrchat-whisper-osc"
+version = "0.1.0"
+description = "Local Faster-Whisper speech-to-text and VRChat OSC chatbox captioning tool"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "faster-whisper>=1.1.0,<2.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "python-osc>=1.8.0,<2.0.0",
+    "sounddevice>=0.4.6,<1.0.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12",
+    "nvidia-cuda-runtime-cu12",
+]
+opencc = [
+    "OpenCC>=1.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+vrc-caption = "vrchat_whisper_osc.osc:main"
+vrc-record = "vrchat_whisper_osc.recorder:main"
+
+[project.gui-scripts]
+vrc-captions-gui = "vrchat_whisper_osc.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
